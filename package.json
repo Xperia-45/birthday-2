@@ -31,8 +31,5 @@
     "@vitejs/plugin-react": "^5.2.0",
     "typescript": "^7.0.2",
     "vite": "^7.3.8"
-  },
-  "overrides": {
-    "rollup": "4.34.8"
   }
 }
