@@ -1,0 +1,85 @@
+/* ============================================================
+   Design tokens — one shared palette for the whole experience
+   ============================================================ */
+:root {
+  /* Core palette */
+  --ivory: #fffaf6;
+  --paper: #fdf3ef;
+  --cream: #fbeadf;
+
+  --blush: #f9dbe0;
+  --blush-deep: #f3bcc9;
+  --cherry: #ffb3c6;
+  --rose: #e9788f;
+  --rose-rich: #d75a78;
+  --raspberry: #a83a58;
+  --raspberry-deep: #7d2541;
+  --peach: #ffd9bf;
+  --peach-deep: #f7b98d;
+  --lavender: #cbb9ea;
+  --lavender-soft: #e6dcf7;
+  --lilac-ink: #6f5a91;
+
+  --gold: #d3a45e;
+  --gold-light: #f0d9a8;
+  --gold-deep: #a97c3a;
+  --silver: #cfd9e6;
+
+  /* Ink */
+  --ink: #4a2733;
+  --ink-soft: #6f4a57;
+  --ink-muted: #8d6b76;
+
+  /* Gradients */
+  --grad-dawn: linear-gradient(155deg, #fff6f2 0%, #fde3e7 38%, #f5d9ef 68%, #eae0fb 100%);
+  --grad-rose: linear-gradient(135deg, #f7a8bb 0%, #e5728c 52%, #c04a6c 100%);
+  --grad-raspberry: linear-gradient(140deg, #c8526f 0%, #a83a58 55%, #7d2541 100%);
+  --grad-champagne: linear-gradient(115deg, #f6e3b8 0%, #d9b271 40%, #f9edcf 62%, #c79a52 100%);
+  --grad-sunset: linear-gradient(135deg, #ffe1c9 0%, #ffb9c9 48%, #d8a8e8 100%);
+  --grad-lavender: linear-gradient(150deg, #f3ecff 0%, #e2d6f8 55%, #cfc0ee 100%);
+  --grad-glass: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 244, 247, 0.44));
+
+  /* Paper textures */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%23a86a7a' stroke-opacity='0.10' stroke-width='0.7'%3E%3Cpath d='M-10 40 Q 45 12 96 48 T 196 34'/%3E%3Cpath d='M-10 96 Q 52 74 104 104 T 200 88'/%3E%3Cpath d='M-10 150 Q 40 128 92 158 T 190 142'/%3E%3C/g%3E%3C/svg%3E");
+  --dots: radial-gradient(rgba(168, 58, 88, 0.13) 1px, transparent 1px);
+
+  /* Typography */
+  --font-display: 'Playfair Display', 'Times New Roman', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Allura', cursive;
+  --font-hand: 'Allura', 'Great Vibes', cursive;
+  --font-ui: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px rgba(125, 37, 65, 0.07);
+  --shadow-md: 0 12px 30px -12px rgba(125, 37, 65, 0.22);
+  --shadow-lg: 0 28px 60px -28px rgba(125, 37, 65, 0.34);
+  --shadow-lift: 0 34px 70px -30px rgba(125, 37, 65, 0.42);
+  --ring-gold: 0 0 0 1px rgba(211, 164, 94, 0.55);
+
+  /* Geometry */
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 180ms;
+  --t-med: 340ms;
+  --t-slow: 700ms;
+
+  /* Layout */
+  --shell-max: 1180px;
+  --nav-h: 74px;
+  --pad-x: clamp(18px, 5vw, 56px);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 64px;
+  }
+}

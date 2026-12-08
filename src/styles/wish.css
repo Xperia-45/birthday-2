@@ -1,0 +1,490 @@
+/* ============================================================
+   MAKE A WISH — cake, candles, smoke
+   ============================================================ */
+.wish-page {
+  position: relative;
+  overflow: hidden;
+}
+.wish-page__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(52% 40% at 50% 6%, rgba(255, 226, 214, 0.85), transparent 72%),
+    radial-gradient(44% 36% at 8% 62%, rgba(232, 210, 246, 0.55), transparent 70%),
+    radial-gradient(44% 36% at 94% 50%, rgba(255, 214, 224, 0.55), transparent 70%);
+}
+
+.cake-stage {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2.6vw, 26px);
+}
+
+.cake-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.95), rgba(253, 238, 242, 0.85));
+  box-shadow: inset 0 0 0 1px rgba(211, 164, 94, 0.5), var(--shadow-sm);
+}
+.cake-counter__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, #ffd88a, #f0a83c);
+  box-shadow: 0 0 10px rgba(240, 168, 60, 0.9);
+  transition: background 400ms ease, box-shadow 400ms ease, transform 400ms var(--ease-spring);
+}
+.cake-counter__dot.is-out {
+  background: #d8cdd2;
+  box-shadow: none;
+  transform: scale(0.82);
+}
+.cake-counter__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+/* ------------------------------------------------------------ layout */
+.cake-wrap {
+  position: relative;
+  width: min(560px, 94vw);
+  padding-top: 142px;
+}
+.candles {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(28px, 7vw, 62px);
+  z-index: 4;
+}
+.smoke-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 220px;
+  pointer-events: none;
+  z-index: 5;
+}
+.smoke {
+  position: absolute;
+  bottom: 40px;
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+}
+.smoke span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(180, 172, 178, 0.7), rgba(200, 195, 200, 0.28) 60%, transparent 72%);
+  filter: blur(3px);
+}
+.smoke span:nth-child(1) {
+  width: 22px;
+  height: 22px;
+  left: 0;
+  animation: smoke-wisp 2.1s ease-out forwards;
+}
+.smoke span:nth-child(2) {
+  width: 15px;
+  height: 15px;
+  left: 14px;
+  animation: smoke-wisp 2.1s 0.18s ease-out forwards;
+}
+.smoke span:nth-child(3) {
+  width: 11px;
+  height: 11px;
+  left: -9px;
+  animation: smoke-wisp 1.9s 0.32s ease-out forwards;
+}
+@keyframes smoke-wisp {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.85;
+  }
+  60% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(10px, -70px) scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------ candle */
+.candle {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  width: 46px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.candle:disabled {
+  cursor: default;
+}
+.candle__stick {
+  position: relative;
+  width: 18px;
+  height: clamp(58px, 8vw, 74px);
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(100deg, #fff6f2 0%, #ffe6ea 34%, #f7c4d1 62%, #e7a3b8 100%);
+  box-shadow: inset 0 0 0 1px rgba(211, 164, 94, 0.35), 0 6px 12px -8px rgba(125, 37, 65, 0.65);
+  overflow: hidden;
+}
+.candle__stripe {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 6px;
+  background: repeating-linear-gradient(115deg, rgba(215, 90, 120, 0.5) 0 4px, transparent 4px 8px);
+}
+.candle__stripe--1 { top: 8px; }
+.candle__stripe--2 { top: 28px; }
+.candle__stripe--3 { top: 48px; }
+.candle__wick {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #5b4340;
+}
+.candle__flame-wrap {
+  position: relative;
+  width: 30px;
+  height: 46px;
+  display: grid;
+  place-items: end center;
+  margin-bottom: 2px;
+  transition: transform 420ms var(--ease-spring), opacity 300ms ease;
+}
+.candle__flame {
+  position: relative;
+  width: 16px;
+  height: 30px;
+  border-radius: 50% 50% 46% 46% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 72%, #fffaf0 0%, #ffe0a3 32%, #ffb257 62%, #f4842f 84%, #e5671f 100%);
+  transform-origin: 50% 100%;
+  animation: flicker 1.5s ease-in-out infinite;
+  box-shadow: 0 0 22px 6px rgba(255, 176, 80, 0.55), 0 0 52px 16px rgba(255, 140, 60, 0.25);
+}
+.candle__flame-core {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 6px;
+  height: 12px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 70%, #ffffff, rgba(255, 247, 214, 0.4) 70%, transparent);
+}
+.candle__glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 90px;
+  height: 90px;
+  margin-left: -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 196, 120, 0.35), transparent 66%);
+  pointer-events: none;
+  animation: glow-breathe 3.2s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(0.96, 1) rotate(-2deg);
+  }
+  25% {
+    transform: scale(1.03, 1.06) rotate(1.6deg);
+  }
+  50% {
+    transform: scale(0.94, 0.96) rotate(-1deg);
+  }
+  75% {
+    transform: scale(1.02, 1.03) rotate(2.2deg);
+  }
+}
+@keyframes glow-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.candle:hover .candle__flame {
+  animation-duration: 0.7s;
+}
+/* the "tap" cue floats above the flame and only shows on hover/focus, so the
+   candles can sit snugly in the cake frosting */
+.candle__hint {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0;
+  transition: opacity 240ms ease, transform 240ms ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.candle:hover .candle__hint,
+.candle:focus-visible .candle__hint {
+  opacity: 0.9;
+  transform: translateX(-50%) translateY(-2px);
+}
+.candle.is-out .candle__hint {
+  opacity: 0;
+}
+
+/* out state */
+.candle.is-out .candle__flame-wrap {
+  transform: scale(0.2) translateY(10px);
+  opacity: 0;
+}
+.candle.is-out .candle__wick {
+  background: #3f3230;
+}
+.candle.is-out .candle__stick {
+  filter: saturate(0.85);
+}
+.candle.is-out .candle__hint {
+  color: var(--blush-deep);
+}
+
+/* ------------------------------------------------------------- cake */
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 26px 34px rgba(125, 37, 65, 0.24));
+  padding-bottom: 16px;
+}
+.cake__plate {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 116%;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #fffdfb, #e9dcd6 62%, #cdb9b2 100%);
+  box-shadow: inset 0 2px 0 #fff, 0 14px 26px -16px rgba(125, 37, 65, 0.6);
+  z-index: 1;
+}
+.cake__tier {
+  position: relative;
+  border-radius: 8px 8px 12px 12px;
+  background: linear-gradient(100deg, #fbe0e2 0%, #f7cdd6 26%, #f1b7c7 58%, #dd97ae 100%);
+  box-shadow: inset -12px 0 24px -12px rgba(125, 37, 65, 0.35), inset 12px 0 24px -12px rgba(255, 255, 255, 0.7),
+    inset 0 -10px 20px -14px rgba(125, 37, 65, 0.4);
+  z-index: 2;
+}
+.cake__tier--bottom {
+  width: min(430px, 88vw);
+  height: clamp(74px, 11vw, 98px);
+  z-index: 2;
+}
+.cake__tier--middle {
+  width: min(330px, 68vw);
+  height: clamp(62px, 9vw, 82px);
+  margin-top: -10px;
+  z-index: 3;
+  background: linear-gradient(100deg, #fde7e4 0%, #f9d5da 30%, #f2bfcb 62%, #dfa0b6 100%);
+}
+.cake__tier--top {
+  width: min(230px, 50vw);
+  height: clamp(54px, 8vw, 70px);
+  margin-top: 0;
+  z-index: 4;
+  background: linear-gradient(100deg, #fff3ef 0%, #fbdfe2 34%, #f5c8d3 66%, #e5aabc 100%);
+}
+.cake__frosting {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -10px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, #fffdfb 0%, #fff3f0 52%, rgba(255, 238, 235, 0.2) 100%);
+  box-shadow: 0 4px 10px -6px rgba(125, 37, 65, 0.4);
+}
+.cake__frosting::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 16px;
+  background-image: radial-gradient(circle at 10px 0, #fffdfb 9px, transparent 10px);
+  background-size: 20px 16px;
+  background-repeat: repeat-x;
+  opacity: 0.96;
+}
+.cake__drip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14px;
+  height: 26px;
+  background-image: radial-gradient(circle at 12px 0, rgba(255, 253, 251, 0.95) 7px, transparent 8px);
+  background-size: 24px 26px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+.cake__sprinkle {
+  position: absolute;
+  border-radius: 2px;
+  opacity: 0.85;
+}
+.cake__cherries {
+  position: absolute;
+  top: -11px;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+.cake__cherries span {
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #ff9db0, #d1445f 60%, #98203c 100%);
+  box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.25), 0 3px 6px -3px rgba(125, 37, 65, 0.7);
+}
+.cake__cherries span:nth-child(1) { left: 6%; }
+.cake__cherries span:nth-child(2) { left: 34%; }
+.cake__cherries span:nth-child(3) { left: 62%; }
+.cake__cherries span:nth-child(4) { left: 88%; }
+.cake__crown {
+  display: none;
+}
+
+/* --------------------------------------------------------- actions */
+.wish-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.wish-tip {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+.wish-tip kbd {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(211, 164, 94, 0.6), 0 1px 0 #fff;
+  color: var(--raspberry);
+}
+
+.wish-reveal {
+  position: relative;
+  max-width: 560px;
+  margin-top: 4px;
+  padding: clamp(26px, 4vw, 42px) clamp(22px, 3.6vw, 40px);
+  border-radius: var(--r-xl);
+  text-align: center;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  background-image: linear-gradient(155deg, rgba(255, 254, 250, 0.97), rgba(253, 235, 236, 0.94) 55%, rgba(244, 232, 250, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 #fff, 0 0 0 1px rgba(211, 164, 94, 0.3);
+  overflow: hidden;
+}
+.wish-reveal__glow {
+  position: absolute;
+  left: 50%;
+  top: -40%;
+  width: 120%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 168, 0.55), transparent 62%);
+  animation: glow-breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.wish-reveal__heart {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  animation: pulse-heart 2.6s ease-in-out infinite;
+}
+.wish-reveal__label {
+  position: relative;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.wish-reveal__title {
+  position: relative;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  line-height: 1.2;
+  color: var(--raspberry);
+}
+.wish-reveal__body {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 2.2vw, 1.1rem);
+  line-height: 1.72;
+  color: var(--ink-soft);
+  max-width: 42ch;
+}
+.wish-reveal__cta {
+  position: relative;
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .cake-wrap {
+    padding-top: 130px;
+  }
+  .candles {
+    gap: 34px;
+    top: 4px;
+  }
+
+  .candle {
+    width: 40px;
+  }
+  .smoke-layer {
+    height: 180px;
+  }
+
+}

@@ -1,0 +1,174 @@
+/* ============================================================
+   Global atmosphere: confetti, petals, sparkles, balloons, trail
+   ============================================================ */
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------- Petals */
+.petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -12vh;
+  width: var(--size);
+  height: var(--size);
+  color: var(--tint);
+  opacity: 0;
+  animation: petal-fall var(--dur) linear infinite;
+  animation-delay: var(--delay);
+  will-change: transform, opacity;
+}
+.petal svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--alpha);
+  }
+  50% {
+    transform: translate3d(var(--sway), 52vh, 0) rotate(calc(var(--spin) * 0.5));
+  }
+  92% {
+    opacity: var(--alpha);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway) * -0.7), 112vh, 0) rotate(var(--spin));
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------- Sparkle field */
+.sparkle-field {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.sparkle-field svg {
+  position: absolute;
+  opacity: 0;
+  animation: twinkle var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+  filter: drop-shadow(0 0 6px currentColor);
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1) rotate(35deg);
+  }
+  70% {
+    opacity: 0.35;
+    transform: scale(0.7) rotate(55deg);
+  }
+}
+
+/* ---------------------------------------------------- Pointer trail */
+.trail-bit {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: trail-fade 1.05s var(--ease-soft) forwards;
+  will-change: transform, opacity;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+@keyframes trail-fade {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+  }
+  35% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -160%) scale(1.15) rotate(28deg);
+  }
+}
+
+/* -------------------------------------------- Drifting background balloons */
+.balloon-drift {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.drift-balloon {
+  position: absolute;
+  bottom: -22vh;
+  animation: balloon-rise var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+  opacity: 0.9;
+  filter: drop-shadow(0 18px 22px rgba(168, 58, 88, 0.16));
+}
+@keyframes balloon-rise {
+  0% {
+    transform: translate3d(0, 8vh, 0) scale(var(--scale)) rotate(-3deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--drift), -55vh, 0) scale(var(--scale)) rotate(3deg);
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift) * -0.6), -128vh, 0) scale(var(--scale)) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------- Shared art placement */
+.spray-peony {
+  width: 100%;
+  height: auto;
+}
+.spray-sprig {
+  position: absolute;
+  width: 42%;
+}
+.spray-sprig--a {
+  left: -6%;
+  top: 34%;
+  transform: rotate(-38deg);
+}
+.spray-sprig--b {
+  right: -4%;
+  top: 52%;
+  transform: rotate(28deg) scaleX(-1);
+  width: 36%;
+}
+.spray-bud {
+  position: absolute;
+  width: 34%;
+  right: 4%;
+  top: -6%;
+  transform: rotate(14deg);
+}
